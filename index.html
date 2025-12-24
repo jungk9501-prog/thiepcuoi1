@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chúc Mừng Đám Cưới 💍</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffe0ec, #fff7f0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Segoe UI", sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 35px 45px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            max-width: 380px;
+            z-index: 1;
+        }
+
+        .photo {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #ffe0ec;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #e75480;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            color: #444;
+            margin-bottom: 18px;
+        }
+
+        p {
+            font-size: 17px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .from {
+            margin-top: 22px;
+            font-style: italic;
+            color: #777;
+        }
+
+        /* Tim bay */
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-110vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Nút nhạc */
+        #musicBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+            border: none;
+            border-radius: 20px;
+            background: #e75480;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Nhạc nền -->
+    <audio id="bgm" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Nút bật tắt nhạc -->
+    <button id="musicBtn">🔊 Bật nhạc</button>
+
+    <!-- Thiệp cưới -->
+    <div class="card">
+        <img src="couple.jpg" class="photo">
+
+        <h1>💐 Chúc Mừng Hạnh Phúc 💐</h1>
+        <h2>XueYi  💖 bạn Núi</h2>
+
+        <p>
+            Chúc hai bạn trăm năm hạnh phúc,<br>
+            luôn yêu thương, thấu hiểu và<br>
+            cùng nhau xây dựng một gia đình<br>
+            tràn đầy tiếng cười và yêu thương ❤️
+        </p>
+
+        <div class="from">
+            Thân mến,<br>
+            Ma-kii
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script>
+        /* Tim bay */
+        setInterval(() => {
+            const h = document.createElement("div");
+            h.className = "heart";
+            h.innerHTML = "❤️";
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.fontSize = (14 + Math.random() * 20) + "px";
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 7000);
+        }, 500);
+
+        /* Nhạc */
+        const music = document.getElementById("bgm");
+        const btn = document.getElementById("musicBtn");
+
+        btn.onclick = () => {
+            if (music.paused) {
+                music.play();
+                btn.innerHTML = "🔈 Tắt nhạc";
+            } else {
+                music.pause();
+                btn.innerHTML = "🔊 Bật nhạc";
+            }
+        };
+    </script>
+
+</body>
+</html>
